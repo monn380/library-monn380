@@ -42,6 +42,13 @@ String_View sv(char *cstring) {
   return (String_View) {.data = cstring, .len = strlen(cstring)};
 }
 
+String_View *sv_dup(String_View *src) {
+  String_View *dst = malloc(sizeof(String_View));
+  if (dst == NULL) return NULL;
+  memcpy(dst->data, src->data, src->len);
+
+}
+
 void sv_trim_left(String_View *sv) {
   while (sv->len > 0 && isspace((unsigned char)sv->data[0])) {
     sv_chop_left(sv, 1);

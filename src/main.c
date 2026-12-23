@@ -30,19 +30,19 @@ List *list_create() {
   return list;
 }
 
-int list_add(List *list,String_View name, bool hfactor) {
+/*int list_add(List *list,String_View name, bool hfactor) {
   if(!list->head){
     list->head = entry_alloc();
-    list->head.name = sv_dup(name); list-list->head.hfactor = hfactor;
+    list->head.name = sv_dup(name); list-list->head->hfactor = hfactor;
     return 0;
   } else {
     List_Entry *i = list->head->next;
       while(!i) { i = i->next;}
-      i.next = entry_alloc();
+      i->next = entry_alloc();
       i->next.name = sv_dup(name); i->next.hfactor = hfactor;
       return 0;
   }
-}  
+}*/  
 
 
 int main() {
