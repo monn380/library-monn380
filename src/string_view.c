@@ -43,18 +43,25 @@ String_View sv(char *cstring) {
   return (String_View) {.data = cstring, .len = strlen(cstring)};
 }
 
-String_View sv_dup(String_View *src) {
+int sv_dup(const String_View *src, String_View *dst) {
+  if (src->len == 0) return 1;
+
   String_View dst = { .data = malloc(src->len), 
                       .len = src->len};
   if (dst.data == NULL) {
     dst.len = 0;
-    return dst;
+    return 0;
   }
   else memcpy(dst.data, src->data, src->len);
-  return dst;
+  return 1;
 }
 void sv_free(String_View *sv) {
-  free(sv->data);
+  if (sv != NULL){
+    free(sv->data);
+    sv->data = NULL;
+    sv->len = 0;
+  }
+  return;
 }
 
 void sv_trim_left(String_View *sv) {
