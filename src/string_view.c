@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <ctype.h>
+#include <stdlib.h>
 
 #define SV_Fmt "%.*s"
 #define SV_Arg(sv) (int)(sv).len, (sv).data 
@@ -42,11 +43,18 @@ String_View sv(char *cstring) {
   return (String_View) {.data = cstring, .len = strlen(cstring)};
 }
 
-String_View *sv_dup(String_View *src) {
-  String_View *dst = malloc(sizeof(String_View));
-  if (dst == NULL) return NULL;
-  memcpy(dst->data, src->data, src->len);
-
+String_View sv_dup(String_View *src) {
+  String_View dst = { .data = malloc(src->len), 
+                      .len = src->len};
+  if (dst.data == NULL) {
+    dst.len = 0;
+    return dst;
+  }
+  else memcpy(dst.data, src->data, src->len);
+  return dst;
+}
+void sv_free(String_View *sv) {
+  free(sv->data);
 }
 
 void sv_trim_left(String_View *sv) {
